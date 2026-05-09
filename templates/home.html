@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% for i in book %}
+        <p>Title     |   {{i.title}}</p>
+        <p>Author    |   {{i.author}}</p>
+        <p>Price     |   {{i.price}}</p>
+        <p>Quantity  |   {{i.quantity}}</p>
+        {% if i.photo %}
+            <img src="{{ i.photo.url }}" alt="{{book.title}}">
+        {% else %}
+            <p> No have image </p>
+        {% endif %}
+        <div>
+            <a href="{% url 'update' i.id %}">Update</a>
+            <a href="{% url 'delete' i.id %}">delete</a>
+        </div>
+    {% endfor %}
+</body>
+</html>
